@@ -1,290 +1,133 @@
 # 🛰️ CubeSat Prototype – Rescue Communication Network
 
-A low-cost CubeSat-based rescue communication network prototype developed using LoRa technology, Raspberry Pi, ESP32 and Arduino microcontrollers.
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/c40eb6d1-0254-4549-b1b1-67029c11f4e4](https://github.com/user-attachments/assets/c40eb6d1-0254-4549-b1b1-67029c11f4e4)" alt="CubeSat Rescue Communication Network Architecture" width="850"/>
+\</p>
 
-The project consists of three major subsystems:
+\<p align="center">
+&#x20; \<b>A low-cost emergency communication network using LoRa, Raspberry Pi, ESP32 and Arduino.\</b>
+\</p>
 
-- **Rescue Tower:** Generates and transmits emergency distress signals.
-- **CubeSat:** Acts as an intermediate communication relay.
-- **Ground Station:** Receives, processes and displays the transmitted information through a monitoring dashboard.
-
----
-
-# 📑 Table of Contents
-
-1. [Abstract](#-abstract)
-2. [Introduction](#-introduction)
-3. [What are CubeSats?](#-what-are-cubesats)
-4. [Project Modules](#-project-modules)
-5. [Rescue Tower](#-rescue-tower--emergency-signal-transmitter)
-6. [Components and Structure of CubeSat](#-components-and-structure-of-cubesat)
-7. [Communication Architecture](#-communication-architecture)
-8. [Rescue Management System](#-rescue-management-system)
-9. [Weight of the CubeSat](#-weight-of-the-cubesat)
-10. [Ground Station](#-ground-station)
-11. [Hardware Pin Configuration](#-hardware-pin-configuration)
-12. [Component Datasheets and References](#-component-datasheets-and-references)
-13. [Future Improvements](#-future-improvements)
-14. [Project Disclaimer](#-project-disclaimer)
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Project-CubeSat-blue?style=for-the-badge](https://img.shields.io/badge/Project-CubeSat-blue?style=for-the-badge)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Communication-LoRa-orange?style=for-the-badge](https://img.shields.io/badge/Communication-LoRa-orange?style=for-the-badge)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Controller-Raspberry%20Pi-red?style=for-the-badge](https://img.shields.io/badge/Controller-Raspberry%20Pi-red?style=for-the-badge)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge](https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge)"/>
+\</p>
 
 ---
 
-# ℹ️ Abstract
+# 📖 About the Project
 
-This project presents the design and development of a CubeSat-based rescue communication network integrating a rescue tower, a CubeSat relay and a ground station.
+The **CubeSat Rescue Communication Network** is a low-cost prototype designed to demonstrate how emergency messages can be transmitted from an affected area to a remote monitoring station using LoRa communication.
 
-The system is designed to demonstrate how emergency information can be transmitted from a remote rescue location to a ground station using a wireless communication link.
+During natural disasters such as earthquakes, floods and cyclones, conventional communication infrastructure may become damaged or unavailable. This project explores an alternative communication approach that does not depend on mobile networks for the initial emergency message.
 
-The rescue tower generates a distress signal and transmits it using a LoRa-based communication system. The CubeSat prototype receives the transmitted signal and acts as a relay, forwarding the information to the ground station.
+The system consists of three major subsystems:
 
-The ground station processes the received data and displays the rescue message on a dashboard for monitoring and response.
+- **🗼 Rescue Tower:** Allows a person to select an emergency type and transmit a distress message using LoRa.
+- **🛰️ CubeSat Relay:** Receives the emergency packet, collects environmental and motion sensor data, and forwards the combined information.
+- **🖥️ Ground Station:** Receives the LoRa packet using an ESP32 and sends the information to a cloud dashboard for monitoring.
 
-The project combines embedded systems, wireless communication, sensor integration, power management and antenna deployment to demonstrate the fundamental concepts involved in a satellite-assisted emergency communication system.
-
----
-
-# 📒 Introduction
-
-Communication plays a critical role during natural disasters, accidents and emergency situations. In remote areas, conventional communication infrastructure may be unavailable or damaged, making it difficult to transmit emergency information.
-
-To address this challenge, we have developed a prototype of a satellite-assisted rescue communication network consisting of three major systems: a rescue tower, a CubeSat relay and a ground station.
-
-### 1. Rescue Tower
-
-The rescue tower is responsible for generating and transmitting emergency distress signals.
-
-It uses an **Arduino Nano** connected to a LoRa RA-02 module. The Arduino Nano handles the control operations, while the LoRa module provides wireless communication.
-
-### 2. CubeSat Relay
-
-The CubeSat acts as an intermediate communication relay between the rescue tower and the ground station.
-
-It uses a Raspberry Pi Zero W as its On-Board Computer (OBC), along with a LoRa RA-02 communication module.
-
-The CubeSat prototype also includes:
-
-- Environmental and motion sensors.
-- Battery and power management system.
-- Antenna deployment mechanism.
-- Magnetic system for attitude-control experiments.
-- On-board processing and communication software.
-
-### 3. Ground Station
-
-The ground station is responsible for receiving and processing the information transmitted by the CubeSat.
-
-It consists of an Arduino Nano for signal handling and decoding, along with an ESP32 for wireless connectivity and internet communication.
-
-The processed information is transmitted to a dashboard, where incoming rescue messages can be monitored.
-
-The complete prototype demonstrates the integration of wireless communication, embedded processing and data visualization.
+The project is an educational prototype demonstrating the working principles of a satellite-based emergency communication system. It is not a space-qualified satellite.
 
 ---
 
-# 🛰️ What are CubeSats?
+# 🧩 System Architecture
 
-CubeSats are a class of small satellites that follow standardized dimensions and structural configurations.
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc](https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc)" alt="Communication System Block Diagram" width="850"/>
+\</p>
 
-A standard **1U CubeSat** has dimensions of approximately 10 × 10 × 10 cm. Larger configurations such as 1.5U, 2U, 3U, 6U and 12U are also used depending on mission requirements.
+## How the system works
 
-The CubeSat concept was introduced in 1999 through collaboration between California Polytechnic State University (Cal Poly) and Stanford University.
-
-The main objective was to provide universities and research institutions with an affordable and standardized platform for developing small satellites.
-
-Today, CubeSats are used for:
-
-- Scientific research.
-- Earth observation.
-- Communication experiments.
-- Technology demonstrations.
-- Space environment monitoring.
-- Educational and research missions.
-
-<img width="1925" height="809" alt="CubeSat Structure" src="https://github.com/user-attachments/assets/c1b229c7-d5f7-4fd8-88fa-bec8c888d0fe" />
-
-## Why CubeSats?
-
-Some important advantages of CubeSats include:
-
-- **Compact Size:** Their small dimensions make them suitable for compact satellite missions.
-- **Lower Development Cost:** They are generally less expensive to develop than conventional large satellites.
-- **Shorter Development Time:** Their standardized structure simplifies the development process.
-- **Flexible Applications:** They can be used for communication, scientific research and Earth observation.
-- **Educational Opportunities:** They provide students with practical experience in satellite technology.
-
-## 📖 History of CubeSats
-
-The CubeSat concept originated in the late 1990s through a collaboration between Stanford University's Space Systems Development Laboratory (SSDL) and California Polytechnic State University (Cal Poly).
-
-Professors Bob Twiggs of Stanford University and Jordi Puig-Suari of Cal Poly proposed a standardized small-satellite platform to make access to space more affordable for universities and research institutions.
-
-Since then, CubeSats have become an important platform for academic research, scientific missions and technology demonstrations.
+1. A person selects an emergency type using the Rescue Tower.
+2. The Arduino Nano generates an emergency packet.
+3. The RA-02 LoRa module transmits the packet at 433 MHz.
+4. The Raspberry Pi Zero W in the CubeSat relay receives the packet.
+5. The CubeSat collects sensor readings from the BMP280, DHT11, MPU6050 and GPS.
+6. The Raspberry Pi combines the emergency information and sensor readings into a single packet.
+7. The CubeSat transmits the combined packet through LoRa.
+8. The ESP32 ground station receives the packet and forwards it to the cloud dashboard.
+9. The dashboard displays the received information.
 
 ---
 
-# 📂 Project Modules
+# 🗼 1. Rescue Tower – Emergency Signal Transmitter
 
-The project is divided into three major subsystems.
+The Rescue Tower is the first node of the communication network. A person in trouble selects the type of emergency, and the tower repeatedly transmits a short distress packet over LoRa at 433 MHz.
 
-| Module | Main Controller | Function |
-|---|---|---|
-| Rescue Tower | Arduino Nano | Generates and transmits emergency signals |
-| CubeSat Relay | Raspberry Pi Zero W | Receives, processes and forwards information |
-| Ground Station | Arduino Nano + ESP32 | Receives, decodes and displays information |
+\<p align="center">
+&#x20; \<img src="code/rescue_tower/images/rescue_tower_photo.jpg" alt="Rescue Tower Prototype" width="320"/>
+\</p>
 
-## Repository Structure
+## ℹ️ Overview
 
-The repository is organized into the following folders:
+| Item            | Details                                            |
+| --------------- | -------------------------------------------------- |
+| Role            | Generates and transmits emergency distress packets |
+| Controller      | Arduino Nano                                       |
+| Radio           | RA-02 LoRa module (SX1278), 433 MHz                |
+| Display         | 0.96-inch SSD1306 OLED, I2C                        |
+| Input           | Push button                                        |
+| Indicators      | Red LED and green LED                              |
+| Antenna         | V-dipole, 2 × 17.3 cm                              |
+| Emergency types | `RESCUE`, `MEDICAL`, `LOST`                        |
+| Transmission    | Approximately one packet per second while sending  |
 
-```text
-SI-2024-CubeSat-SU/
-│
-├── README.md
-│
-├── Rescue_Tower/
-│   ├── README.md
-│   ├── images/
-│   │   ├── rescue_tower_photo.jpg
-│   │   └── system_overview.jpg
-│   └── Code/
-│       └── rescue_tower.ino
-│
-├── Hardware/
-├── Datasheets/
-├── Images/
-└── Code/
-```
+## 🧩 Components
 
-The main README documents the complete communication network. The Rescue Tower folder contains its separate documentation, images and Arduino source code.
+| Component         | Purpose                                              |
+| ----------------- | ---------------------------------------------------- |
+| Arduino Nano      | Main controller                                      |
+| RA-02 LoRa module | Wireless emergency transmission                      |
+| SSD1306 OLED      | Displays emergency type and system status            |
+| Push button       | Selects emergency type and starts/stops transmission |
+| Red LED           | Power indicator                                      |
+| Green LED         | Transmission indicator                               |
+| V-dipole antenna  | 433 MHz radio transmission                           |
 
----
+## 🔌 Hardware Pin Configuration
 
-# 🗼 Rescue Tower – Emergency Signal Transmitter
-
-The rescue tower is the first node of the CubeSat rescue communication network. A person in trouble selects the type of emergency on the tower, and the tower repeatedly transmits a short distress packet over LoRa at 433 MHz.
-
-The CubeSat relay receives the packet, adds its own sensor data and forwards it to the ground station.
-
-[View Rescue Tower Source Code](Rescue_Tower/Code/rescue_tower.ino)
-
-<img src="Rescue_Tower/images/rescue_tower_photo.jpg" alt="Rescue Tower Prototype" width="320" />
-
-## Overview
-
-| Item | Details |
-|---|---|
-| Role | Generates and transmits emergency distress packets |
-| Controller | Arduino Nano |
-| Radio | RA-02 LoRa module (Semtech SX1278), 433 MHz |
-| Display | 0.96-inch SSD1306 OLED (I2C) |
-| Input | One push button (short press / long press) |
-| Indicators | Red LED (power), green LED (transmitting) |
-| Antenna | V-dipole, 2 × 17.3 cm |
-| Message types | `RESCUE`, `MEDICAL`, `LOST` |
-| Transmit rate | About one packet per second while sending |
-
-## Introduction
-
-During a natural disaster, mobile towers and internet links in the affected area may be damaged or out of power. The rescue tower is designed to transmit emergency information using LoRa communication.
-
-The tower broadcasts its message on 433 MHz. In this project, the CubeSat relay acts as the receiver. Any compatible LoRa receiver using the same radio settings can receive the packets.
-
-The system-level picture below shows where the tower sits in the complete network.
-
-<img src="Rescue_Tower/images/system_overview.jpg" alt="Rescue Communication System Overview" width="800" />
-
-> The overview figure is the original concept drawing, which also shows a solar panel, power management unit, helical antenna and beacon light. The built prototype documented here is the simplified tower described in this section.
-
-## Components
-
-| Component | Quantity | Purpose |
-|---|---:|---|
-| Arduino Nano | 1 | Main controller |
-| RA-02 LoRa module (SX1278, 433 MHz) | 1 | Wireless transmission |
-| 0.96-inch SSD1306 OLED, 128 × 64, I2C | 1 | Displays selected message and sending state |
-| Push button | 1 | Selects message and starts or stops sending |
-| Red LED | 1 | Power indicator |
-| Green LED | 1 | Transmission indicator |
-| Series resistors (e.g. 330 Ω) | 2 | LED current limiting |
-| V-dipole antenna, 2 × 17.3 cm | 1 | 433 MHz antenna |
-| Power source | 1 | Battery or USB supply |
-
-### Antenna
-
-At 433 MHz, one wavelength is approximately 69 cm, so a quarter wavelength is approximately 17.3 cm.
-
-The V-dipole uses two antenna elements of approximately 17.3 cm each, spread apart in a V shape.
-
-> Always connect the antenna before powering the LoRa module. Transmitting without a suitable antenna can damage the radio.
-
-## Hardware Pin Configuration
-
-### 1. LoRa RA-02
+### LoRa RA-02
 
 | RA-02 Pin | Arduino Nano Pin |
-|---|---|
-| NSS (CS) | D10 |
-| RST | D9 |
-| DIO0 | D2 |
-| MOSI | D11 (SPI MOSI) |
-| MISO | D12 (SPI MISO) |
-| SCK | D13 (SPI SCK) |
-| VCC | 3.3V |
-| GND | GND |
+| --------- | ---------------- |
+| NSS       | D10              |
+| RST       | D9               |
+| DIO0      | D2               |
+| MOSI      | D11              |
+| MISO      | D12              |
+| SCK       | D13              |
+| VCC       | 3.3V             |
+| GND       | GND              |
 
-> **Important:** The RA-02 is a 3.3 V device. Power it from a suitable 3.3 V supply. The Arduino Nano uses 5 V logic, so its NSS, MOSI, SCK and RST signals must be shifted down to 3.3 V using suitable level-shifting circuitry.
+> **Important:** The RA-02 is a 3.3V device. The Arduino Nano uses 5V logic, so suitable level shifting is required for the Nano's signals going into the RA-02.
 
-### 2. OLED Display (SSD1306, I2C)
+### OLED, Button and LEDs
 
-| OLED Pin | Arduino Nano Pin |
-|---|---|
-| SDA | A4 |
-| SCL | A5 |
-| VCC | 3.3V or 5V (check your module) |
-| GND | GND |
-| I2C Address | 0x3C |
+| Component   | Arduino Nano Pin |
+| ----------- | ---------------- |
+| OLED SDA    | A4               |
+| OLED SCL    | A5               |
+| Push button | D5               |
+| Green LED   | D3               |
+| Red LED     | D4               |
 
-### 3. Button and LEDs
+## ⚙️ Working Principle
 
-| Part | Arduino Nano Pin | Notes |
-|---|---|---|
-| Push button | D5 | Other side to GND; uses internal pull-up |
-| Green LED | D3 | Through a series resistor |
-| Red LED | D4 | Through a series resistor; always on |
+| Button action                    | Function                                |
+| -------------------------------- | --------------------------------------- |
+| Short press (under 0.7 seconds)  | Cycles through RESCUE, MEDICAL and LOST |
+| Long press (0.7 seconds or more) | Starts or stops transmission            |
 
-## How the Tower Works
+The OLED displays the selected emergency type and the current operating state.
 
-### Controls
+While transmission is active, the green LED blinks with each packet. The red LED remains on as the power indicator.
 
-| Action | Result |
-|---|---|
-| Short press (under 0.7 seconds) | Cycles the message type: RESCUE → MEDICAL → LOST → RESCUE |
-| Long press (0.7 seconds or more) | Starts or stops sending |
+## 📦 Rescue Tower Packet Format
 
-### OLED Display States
-
-| OLED Shows | Meaning |
-|---|---|
-| `Select:` + message type | Choosing a message; nothing is being sent |
-| `Sending:` + message type | Packets are being transmitted |
-| `Stopped:` + message type | Sending has been stopped |
-
-### Operating Flow
-
-1. On power-up, the red LED turns on and the OLED shows `Select: RESCUE`.
-2. The LoRa radio starts at 433 MHz.
-3. A short press steps through the three message types.
-4. A long press switches sending on.
-5. The OLED displays `Sending:` with the selected message type.
-6. The green LED turns on and the tower transmits one packet.
-7. The green LED turns off after 300 ms, followed by a 700 ms wait.
-8. Another long press stops sending.
-
-The cycle works out to roughly one packet per second.
-
-## Packet Format
-
-Each packet is a plain-text line containing six comma-separated fields.
+The tower sends a six-field comma-separated packet:
 
 ```text
 msgID,millis,lat,lon,type,checksum
@@ -296,507 +139,490 @@ Example:
 1,1002,22.57,88.36,RESCUE,1003
 ```
 
-| Field | Description |
-|---|---|
-| `msgID` | Packet counter, starts at 1 and increases with every packet |
-| `millis` | Time since the tower was powered on, in milliseconds |
-| `lat` | Latitude, currently fixed in the firmware (22.57) |
-| `lon` | Longitude, currently fixed in the firmware (88.36) |
-| `type` | `RESCUE`, `MEDICAL` or `LOST` |
-| `checksum` | `msgID + millis` |
+| Field      | Description                                 |
+| ---------- | ------------------------------------------- |
+| `msgID`    | Packet counter                              |
+| `millis`   | Time since the tower was powered on         |
+| `lat`      | Fixed latitude value in the firmware        |
+| `lon`      | Fixed longitude value in the firmware       |
+| `type`     | RESCUE, MEDICAL or LOST                     |
+| `checksum` | Simple value calculated as `msgID + millis` |
 
-Things to know:
+The tower currently uses fixed coordinates. It does not have its own GPS module.
 
-- `millis` is the tower's uptime, not the actual time. The CubeSat relay adds its own Unix timestamp.
-- The location is a fixed value in the code. The tower does not have a GPS module.
-- The checksum is deliberately simple. The relay recomputes it to detect obvious data corruption.
-- `millis()` wraps around after approximately 49.7 days of continuous operation.
+## 📡 LoRa Settings
 
-## LoRa Radio Settings
+| Parameter        | Value                                |
+| ---------------- | ------------------------------------ |
+| Frequency        | 433 MHz                              |
+| Spreading factor | SF7                                  |
+| Bandwidth        | 125 kHz                              |
+| Coding rate      | 4/5                                  |
+| Payload CRC      | Disabled in the shown tower firmware |
 
-| Parameter | Value |
-|---|---|
-| Frequency | 433 MHz |
-| Spreading factor | 7 |
-| Bandwidth | 125 kHz |
-| Coding rate | 4/5 |
-| Transmit power | 17 dBm |
-| Payload CRC | Not enabled in the documented tower configuration |
+## 💻 Source Code
 
-The CubeSat relay must use matching radio settings to receive the packets.
+**Arduino Nano firmware:**
 
-## Software
+[Open Rescue Tower Code](code/rescue_tower/rescue_tower.ino)
 
-The following libraries are used in the Arduino IDE:
+Libraries used:
 
-- **LoRa** by Sandeep Mistry
-- **Adafruit GFX Library**
-- **Adafruit SSD1306**
-
-### Build and Upload
-
-1. Connect the Arduino Nano, RA-02, OLED, button and LEDs using the pin tables above.
-2. Connect the antenna to the RA-02.
-3. Open the Arduino IDE and install the required libraries.
-4. Select **Tools → Board → Arduino Nano**.
-5. Select the **ATmega328P** processor. For many clone boards, select **ATmega328P (Old Bootloader)**.
-6. Select the correct COM port and upload the code.
-7. Open the Serial Monitor at **9600 baud**.
-8. Power the tower. The red LED should be on and the OLED should show `Select: RESCUE`.
-
-## Testing
-
-1. Short-press the button and confirm the OLED cycles through RESCUE, MEDICAL and LOST.
-2. Long-press the button. The OLED should show `Sending:` and the green LED should blink about once per second.
-3. In the Serial Monitor, check that packets appear in the format `msgID,millis,22.57,88.36,type,checksum`.
-4. Check that the checksum equals `msgID + millis`.
-5. Start the CubeSat relay or another compatible LoRa receiver and confirm that packets are received.
-6. Long-press again to stop sending and confirm that the green LED stays off.
-
-Record the testing results, including:
-
-- Distances tested.
-- Signal strength (RSSI) at each distance.
-- Number of packets sent.
-- Number of packets received.
-- Packet loss.
-
-## Interaction with the CubeSat
-
-When the CubeSat relay receives a tower packet, it:
-
-1. Confirms that the packet has exactly six fields.
-2. Recomputes `msgID + millis` and compares it with the checksum field.
-3. Adds its own Unix timestamp and relay counter.
-4. Adds BMP280, DHT11 and GPS readings.
-5. Adds a CRC16 to the merged packet.
-6. Transmits the processed information to the ground station.
-
-The tower itself does not receive anything. It operates as a one-way transmitter.
-
-## Troubleshooting
-
-| Problem | Things to Check |
-|---|---|
-| OLED stays blank | Check SDA/SCL on A4/A5, supply voltage and I2C address 0x3C |
-| No packets are received | Check 433 MHz frequency, antenna, SPI wiring and RA-02 3.3 V supply |
-| Packets arrive but are garbled or missing | Ensure the receiver uses the same spreading factor, bandwidth and coding rate |
-| Green LED blinks but nothing is received | Check whether `LoRa.begin()` succeeded; add an error check in the firmware |
-| Button does not respond while sending | The current code uses blocking delays, so the button is checked only periodically |
-
-> **Button note:** While the tower is sending, the loop uses blocking `delay()` calls. Therefore, the button is only checked about once per second. Hold the button for around a second to stop sending.
-
-## Future Improvements for Rescue Tower
-
-- Add a GPS module so the tower reports its real position instead of fixed coordinates.
-- Replace the simple checksum with CRC16.
-- Replace `delay()` with timer-based code using `millis()` so the button always responds.
-- Check the result of `LoRa.begin()` and show a radio error on the OLED.
-- Add a receiver on the tower so the ground station can confirm that an alert was received.
-- Add solar charging and a power management unit.
-- Add a larger display or buzzer for local feedback.
+- LoRa by Sandeep Mistry
+- Adafruit GFX Library
+- Adafruit SSD1306
 
 ---
 
-# 🧩 Components and Structure of CubeSat
+# 🛰️ 2. CubeSat Relay – On-board Processing Unit
 
-The CubeSat prototype is divided into six major layers. Each layer performs a specific function related to communication, processing, sensing, power management and antenna deployment.
+The CubeSat acts as an intermediate communication relay between the Rescue Tower and the Ground Station.
 
-<img width="1011" height="688" alt="CubeSat Architecture" src="https://github.com/user-attachments/assets/c40eb6d1-0254-4549-b1b1-67029c11f4e4" />
+It receives the emergency packet through the RA-02 LoRa module. The Raspberry Pi Zero W processes the received data, reads the connected sensors and prepares a combined telemetry packet.
 
-## Layer 1 - Antenna
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/c1b229c7-d5f7-4fd8-88fa-bec8c888d0fe](https://github.com/user-attachments/assets/c1b229c7-d5f7-4fd8-88fa-bec8c888d0fe)" alt="CubeSat Structure" width="550"/>
+\</p>
 
-Here, we have used a flexible metallic measuring tape to build the antenna. Each antenna element has an approximate length of 17.3 cm.
+## ℹ️ Overview
 
-The antenna is larger than the CubeSat structure. Therefore, keeping it extended during storage would increase the overall dimensions of the system.
+| Item                    | Details                                    |
+| ----------------------- | ------------------------------------------ |
+| Main controller         | Raspberry Pi Zero W                        |
+| Communication module    | RA-02 LoRa (SX1278)                        |
+| Communication frequency | 433 MHz                                    |
+| Environmental sensors   | BMP280 and DHT11                           |
+| Motion sensor           | MPU6050                                    |
+| Positioning module      | NEO-6M GPS                                 |
+| Real-time clock         | DS3231                                     |
+| Power source            | 2 × 3.7V, 2600mAh Li-ion cells in parallel |
+| Antenna                 | Deployable measuring-tape antenna          |
 
-To maintain a compact configuration, we fold and wrap the antenna around the CubeSat structure. Once deployment is required, the antenna is released using the antenna deployment mechanism.
+## 🧠 On-board Computer – Raspberry Pi Zero W
 
-<img width="1035" height="715" alt="CubeSat Antenna" src="https://github.com/user-attachments/assets/6fafc4e4-1374-4dd9-bae1-6034a87575e3" />
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/884597f9-a8e2-4e25-a914-c30b1ea9f25b](https://github.com/user-attachments/assets/884597f9-a8e2-4e25-a914-c30b1ea9f25b)" alt="Raspberry Pi Zero W" width="420"/>
+\</p>
 
-## Layer 2 - Communication Radio
+The Raspberry Pi Zero W is used as the on-board computer. It controls the communication module, reads sensor data and processes the information before forwarding it to the ground station.
 
-For wireless communication, we have used the **RA-02 LoRa module**, based on the Semtech SX1278 transceiver.
+| Specification | Details                    |
+| ------------- | -------------------------- |
+| Processor     | Broadcom BCM2835           |
+| CPU           | 1 GHz single-core          |
+| RAM           | 512 MB                     |
+| Wireless      | 2.4 GHz Wi-Fi 802.11 b/g/n |
+| Bluetooth     | Bluetooth 4.1 and BLE      |
+| Storage       | microSD card               |
+| GPIO          | 40-pin GPIO footprint      |
 
-The module is designed for operation in the 433 MHz frequency variant and uses LoRa modulation, which is based on Chirp Spread Spectrum (CSS).
+Official product page: [https://www.raspberrypi.com/products/raspberry-pi-zero-w/](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
 
-The RA-02 communicates with the Raspberry Pi Zero W through the SPI interface.
+## 📡 LoRa Communication Module – RA-02
 
-It is responsible for receiving and transmitting information between the CubeSat and the ground station. It is also used in the rescue tower communication system.
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/2445d713-458b-430c-b34e-dcdbed2b15d3](https://github.com/user-attachments/assets/2445d713-458b-430c-b34e-dcdbed2b15d3)" alt="RA-02 LoRa Module" width="350"/>
+\</p>
 
-**Main specifications:**
+The RA-02 module is based on the Semtech SX1278 LoRa transceiver. It is used to receive emergency packets from the Rescue Tower and transmit the processed telemetry packet to the Ground Station.
 
-- Module: RA-02
-- Transceiver: Semtech SX1278
-- Frequency variant: 433 MHz
-- Modulation: LoRa (Chirp Spread Spectrum)
-- Communication interface: SPI
+| Parameter         | Details |
+| ----------------- | ------- |
+| Module            | RA-02   |
+| Chip              | SX1278  |
+| Frequency variant | 433 MHz |
+| Communication     | LoRa    |
+| Interface         | SPI     |
+| Supply            | 3.3V    |
 
-**Reference:** [Semtech SX1278 Documentation](https://www.semtech.com/products/wireless-rf/lora-connect/sx1278)
+## 🧭 Antenna System
 
-<img width="600" alt="RA-02 LoRa Module" src="https://github.com/user-attachments/assets/2445d713-458b-430c-b34e-dcdbed2b15d3" />
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/6fafc4e4-1374-4dd9-bae1-6034a87575e3](https://github.com/user-attachments/assets/6fafc4e4-1374-4dd9-bae1-6034a87575e3)" alt="CubeSat Measuring Tape Antenna" width="450"/>
+\</p>
 
-## Layer 3 - On-Board Computer (OBC)
+A flexible metallic measuring tape is used to construct the antenna elements.
 
-For the On-Board Computer, we have used the **Raspberry Pi Zero W**. It acts as the main processing unit of the CubeSat.
+Each element is approximately 17.3 cm long. This is close to a quarter wavelength at 433 MHz.
 
-The Raspberry Pi is responsible for reading sensor data, processing the collected information and controlling the communication subsystem.
+The antenna is wrapped around the CubeSat structure to keep the prototype compact. A nichrome-wire deployment mechanism is used to release the antenna by heating and breaking its securing thread.
 
-It communicates with the LoRa module through SPI and handles the main software operations of the CubeSat.
+> The antenna dimensions are an initial design estimate. Actual antenna performance requires RF testing and tuning.
 
-**Technical specifications:**
+## 🌡️ Sensors and Attitude Monitoring
 
-- Processor: Broadcom BCM2835
-- CPU: 1 GHz single-core
-- RAM: 512 MB
-- Wi-Fi: 2.4 GHz 802.11 b/g/n
-- Bluetooth: 4.1 and BLE
-- Storage: microSD card
-- GPIO: 40-pin GPIO footprint
+The CubeSat uses multiple sensors to collect environmental and motion-related information.
 
-**Official Product Page:** [Raspberry Pi Zero W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/18ae4a67-b1fd-4ca9-b252-206e4094bce7](https://github.com/user-attachments/assets/18ae4a67-b1fd-4ca9-b252-206e4094bce7)" alt="CubeSat Sensor Modules" width="650"/>
+\</p>
 
-**Documentation:** [Raspberry Pi Zero Documentation](https://www.raspberrypi.com/documentation/computers/zero.html)
+### 1. BMP280 – Pressure and Temperature Sensor
 
-<img width="600" alt="Raspberry Pi Zero W" src="https://github.com/user-attachments/assets/884597f9-a8e2-4e25-a914-c30b1ea9f25b" />
+The BMP280 measures atmospheric pressure and temperature.
 
-## Layer 4 - Sensors and Attitude Monitoring
+| Parameter    | Details                  |
+| ------------ | ------------------------ |
+| Measurements | Temperature and pressure |
+| Interface    | I2C                      |
+| I2C address  | `0x76`                   |
+| Connection   | SDA and SCL              |
 
-This layer consists of different sensors used to monitor the environmental conditions and movement of the CubeSat.
+The Raspberry Pi calculates an approximate atmospheric altitude from the pressure reading.
 
-The collected sensor information is processed by the Raspberry Pi and can be transmitted to the ground station for monitoring and analysis.
+### 2. DHT11 – Temperature and Humidity Sensor
 
-### 1. DHT11 - Temperature and Humidity Sensor
+The DHT11 measures the surrounding temperature and relative humidity.
 
-The DHT11 is a digital sensor used to measure temperature and relative humidity.
+| Parameter    | Details                           |
+| ------------ | --------------------------------- |
+| Measurements | Temperature and relative humidity |
+| Interface    | Digital                           |
+| GPIO pin     | BCM GPIO24                        |
 
-It is connected to the Raspberry Pi through a GPIO data pin and provides digital readings of the surrounding environmental conditions.
+### 3. MPU6050 – Accelerometer and Gyroscope
 
-**Applications:**
+The MPU6050 is used to monitor the movement and orientation of the CubeSat prototype.
 
-- Internal temperature monitoring.
-- Humidity measurement.
-- Environmental monitoring of the CubeSat prototype.
+It contains a three-axis accelerometer and a three-axis gyroscope.
 
-**Reference:** [DHT11 Datasheet](https://www.digikey.in/en/htmldatasheets/production/1801448/0/0/1/dht11.html)
+| Measurement      | Axis       |
+| ---------------- | ---------- |
+| Acceleration     | X, Y and Z |
+| Angular velocity | X, Y and Z |
+| Interface        | I2C        |
+| I2C address used | `0x69`     |
 
-### 2. BMP280 - Pressure and Temperature Sensor
+The accelerometer readings are expressed in `g`, while the gyroscope readings are expressed in degrees per second.
 
-The BMP280 is a digital barometric pressure sensor developed by Bosch Sensortec.
+### 4. NEO-6M GPS Module
 
-It measures atmospheric pressure and temperature. The sensor communicates with the Raspberry Pi through the I2C or SPI interface.
+The GPS module provides the position coordinates of the CubeSat prototype.
 
-**Main features:**
+| Parameter     | Details                |
+| ------------- | ---------------------- |
+| Module        | NEO-6M                 |
+| Interface     | UART                   |
+| Serial device | `/dev/serial0`         |
+| Baud rate     | 9600                   |
+| Output        | Latitude and longitude |
 
-- Pressure measurement range: 300–1100 hPa.
-- Temperature measurement range: -40°C to +85°C.
-- Communication interfaces: I2C and SPI.
+### 5. DS3231 – Real-Time Clock
 
-**Applications:**
+The DS3231 is included as a real-time clock module for maintaining time information.
 
-- Atmospheric pressure monitoring.
-- Temperature measurement.
-- Experimental altitude estimation under suitable atmospheric conditions.
+| Parameter   | Details |
+| ----------- | ------- |
+| Module      | DS3231  |
+| Interface   | I2C     |
+| I2C address | `0x68`  |
 
-**Reference:** [BMP280 Official Datasheet - Bosch Sensortec](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf)
+The current `test_all3.py` code uses the Raspberry Pi system time for the Unix timestamp. The DS3231 is not read by that script.
 
-### 3. MPU6050 - Accelerometer and Gyroscope
+## 🔋 Power Management
 
-The MPU6050 is a 6-axis motion sensor that combines a 3-axis accelerometer and a 3-axis gyroscope.
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/24afe857-c1c7-4c78-bb11-d20adc6877af](https://github.com/user-attachments/assets/24afe857-c1c7-4c78-bb11-d20adc6877af)" alt="CubeSat Battery Arrangement" width="450"/>
+\</p>
 
-The accelerometer measures acceleration along the X, Y and Z axes, while the gyroscope measures angular velocity along the same three axes.
+The prototype uses two 3.7V, 2600mAh Li-ion cells connected in parallel.
 
-The collected data helps monitor the movement and rotational behaviour of the CubeSat.
+| Parameter              | Value                 |
+| ---------------------- | --------------------- |
+| Cell voltage           | 3.7V nominal          |
+| Capacity per cell      | 2600mAh               |
+| Cell arrangement       | Parallel (1S2P)       |
+| Total nominal capacity | 5200mAh               |
+| Nominal energy         | Approximately 19.24Wh |
 
-**Applications:**
+The parallel arrangement increases the available capacity while keeping the nominal voltage at 3.7V.
 
-- Motion detection.
-- Angular velocity measurement.
-- Orientation monitoring.
-- Future attitude-control experiments.
+> Use matched cells with an appropriate protection and charging circuit. The battery arrangement must be tested for the current requirements of the Raspberry Pi, radio and other modules.
 
-**Reference:** [MPU6050 Datasheet](https://cdn.sparkfun.com/assets/a/4/6/8/e/MPU_6050.pdf)
+## ⚙️ Antenna Deployment Mechanism
 
-<img width="900" alt="CubeSat Sensors" src="https://github.com/user-attachments/assets/18ae4a67-b1fd-4ca9-b252-206e4094bce7" />
+The antenna deployment mechanism uses a nichrome wire and an IRLZ44N N-channel MOSFET.
 
-## Layer 5 - Power Management and Antenna Deployment
+When the deployment signal is activated, current flows through the nichrome wire and heats it. The heat breaks the securing thread, allowing the antenna to unfold.
 
-This layer is responsible for managing the electrical power supply and controlling the antenna deployment mechanism.
+The MOSFET acts as an electronic switch controlled by the Raspberry Pi.
 
-The power management system distributes the required power to the Raspberry Pi, sensors and other electronic modules.
+## 🔌 CubeSat GPIO and Module Connections
 
-### Antenna Deployment Mechanism
+The following connections are based on the current Raspberry Pi relay code and the project hardware configuration.
 
-We have implemented a burn-wire-based antenna deployment mechanism using nichrome wire.
+### RA-02 LoRa – SPI Bit-Bang
 
-The antenna is initially folded and secured using a thread to maintain a compact structure.
+| RA-02 Pin | Raspberry Pi BCM GPIO |
+| --------- | --------------------- |
+| NSS       | GPIO5                 |
+| RST       | GPIO22                |
+| DIO0      | GPIO4                 |
+| SCK       | GPIO18                |
+| MISO      | GPIO19                |
+| MOSI      | GPIO23                |
 
-When deployment is required, the nichrome wire is heated to burn the securing thread and release the antenna.
+### Sensors and Other Modules
 
-An **IRLZ44N N-channel MOSFET** is used as an electronic switch to control the current flowing through the nichrome wire.
+| Module      | Raspberry Pi Connection |
+| ----------- | ----------------------- |
+| BMP280 SDA  | I2C SDA                 |
+| BMP280 SCL  | I2C SCL                 |
+| MPU6050 SDA | I2C SDA                 |
+| MPU6050 SCL | I2C SCL                 |
+| DHT11 DATA  | GPIO24                  |
+| GPS         | `/dev/serial0`          |
+| DS3231      | I2C bus                 |
 
-**Working principle:**
+The BMP280 and MPU6050 share the I2C bus. The current code uses addresses `0x76` and `0x69`, respectively.
 
-1. The Raspberry Pi sends a control signal to the MOSFET gate through the control circuit.
-2. When sufficient gate-to-source voltage is applied, the MOSFET switches ON.
-3. Current flows through the nichrome wire.
-4. The nichrome wire heats up and burns the securing thread.
-5. The antenna is released from its folded position.
+### LEDs and Deployment Control
 
-The deployment mechanism has a target operating time of approximately 3 seconds. This timing should be confirmed through repeated hardware tests.
+| Component         | GPIO   |
+| ----------------- | ------ |
+| Red LED           | GPIO27 |
+| Green LED         | GPIO25 |
+| Blue LED          | GPIO16 |
+| Deployment MOSFET | GPIO17 |
 
-## Layer 6 - Magnet and Battery
+## 📦 CubeSat Telemetry Packet Format
 
-### Battery System
+The current Raspberry Pi script creates a **21-field comma-separated packet**.
 
-For powering the CubeSat, we have used two 3.7 V, 2600 mAh Li-ion batteries connected in parallel.
-
-A parallel connection maintains the nominal voltage at 3.7 V while increasing the total battery capacity.
-
-**Battery specifications:**
-
-- Battery type: Lithium-ion.
-- Number of cells: 2.
-- Nominal voltage per cell: 3.7 V.
-- Capacity per cell: 2600 mAh.
-- Connection: Parallel (1S2P).
-- Total nominal voltage: 3.7 V.
-- Total capacity: 5200 mAh.
-- Approximate nominal energy: 19.24 Wh.
-
-<img width="600" alt="CubeSat Battery" src="https://github.com/user-attachments/assets/24afe857-c1c7-4c78-bb11-d20adc6877af" />
-
-### Magnetic System
-
-The magnetic system is intended to support attitude-control experiments.
-
-A magnetorquer is an electromagnetic device that interacts with Earth's magnetic field to generate torque. This torque can be used to change the orientation of a satellite.
-
-The magnetic system is intended for further development and experimentation as part of the CubeSat attitude-control subsystem.
-
----
-
-# 📡 Communication Architecture
-
-The communication subsystem establishes the data link between the rescue tower, CubeSat and ground station.
-
-The rescue tower generates an emergency message and transmits it using the LoRa communication module.
-
-The CubeSat receives the transmitted information and acts as an intermediate relay. It then forwards the information to the ground station, where it is processed and displayed.
-
-<img width="1187" height="560" alt="Communication Block Diagram" src="https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc" />
-
-## Communication Flow
-
-1. The rescue tower generates a distress message.
-2. The Arduino Nano processes the selected emergency message and sends it to the LoRa RA-02 module.
-3. The LoRa module transmits the message wirelessly.
-4. The CubeSat receives the transmitted message through its communication module.
-5. The Raspberry Pi processes the received information.
-6. The CubeSat forwards the information to the ground station.
-7. The ground station receives and processes the message.
-8. The rescue information is displayed on the monitoring dashboard.
-
----
-
-# 🚨 Rescue Management System
-
-The Rescue Management System is designed to receive and display emergency messages transmitted through the communication network.
-
-The ground station processes the incoming information and presents it through a dashboard interface.
-
-This interface provides a way to monitor received rescue messages and view the information transmitted by the rescue tower through the CubeSat relay.
-
-<img width="2138" height="1202" alt="Rescue Management System Dashboard" src="https://github.com/user-attachments/assets/1031372b-e7c2-4a83-b71b-8fddf23633d2" />
-
----
-
-# ⚖️ Weight of the CubeSat
-
-The following image shows the weight measurement of the developed CubeSat prototype.
-
-<img width="960" height="1280" alt="CubeSat Weight Measurement" src="https://github.com/user-attachments/assets/c3968eed-e283-4b0a-828b-9d9b30b77880" />
-
----
-
-# 🖥️ Ground Station
-
-The ground station is the final stage of the rescue communication network.
-
-It receives the information transmitted by the CubeSat, processes the received data and displays the rescue message through a dashboard.
-
-The ground station consists of the following components:
-
-### Arduino Nano
-
-The Arduino Nano is used for signal handling and decoding operations within the ground station.
-
-### ESP32
-
-The ESP32 handles wireless connectivity and internet communication. It is used to transfer the processed information to the dashboard.
-
-### Monitoring Dashboard
-
-The dashboard provides a visual interface for monitoring incoming rescue messages and observing the information received from the communication network.
-
----
-
-# 🔌 Hardware Pin Configuration
-
-The following pin configurations describe the connections between the Raspberry Pi Zero W and the onboard modules.
-
-## 1. LoRa RA-02
-
-The RA-02 module communicates with the Raspberry Pi through the SPI interface.
-
-| RA-02 Pin | Raspberry Pi Zero W GPIO |
-|---|---|
-| RST | GPIO 17 |
-| CS (NSS) | GPIO 8 (CE0) |
-| DIO0 | GPIO 4 |
-| MOSI | GPIO 10 (SPI0 MOSI) |
-| MISO | GPIO 9 (SPI0 MISO) |
-| SCK | GPIO 11 (SPI0 SCLK) |
-| VCC | 3.3V |
-| GND | GND |
-
-## 2. BMP280
-
-The BMP280 is connected through the I2C interface.
-
-| BMP280 Pin | Raspberry Pi Zero W GPIO |
-|---|---|
-| SDA | GPIO 2 (I2C SDA) |
-| SCL | GPIO 3 (I2C SCL) |
-| VCC | 3.3V |
-| GND | GND |
-| I2C Address | 0x76 |
-
-## 3. MPU6050
-
-The MPU6050 shares the I2C bus with the BMP280 and DS3231 RTC.
-
-| MPU6050 Pin | Raspberry Pi Zero W GPIO |
-|---|---|
-| SDA | GPIO 2 (I2C SDA) |
-| SCL | GPIO 3 (I2C SCL) |
-| VCC | 3.3V |
-| GND | GND |
-| AD0 | HIGH |
-| I2C Address | 0x69 |
-
-> **Important:** The AD0 pin is pulled HIGH to configure the MPU6050 address as `0x69`. This avoids an address conflict with the DS3231 RTC, which uses `0x68`.
-
-The corresponding software configuration should use:
-
-```python
-MPU6050_ADDR = 0x69
+```text
+relay_id,unix_time,
+rescue_lat,rescue_lon,emergency_type,
+rescue_msg_id,rescue_millis,
+bmp_temp,pressure,altitude,
+dht_temp,humidity,
+pi_lat,pi_lon,
+accel_x,accel_y,accel_z,
+gyro_x,gyro_y,gyro_z,
+crc16
 ```
 
-## 4. DS3231 RTC
+| Field            | Description                                    |
+| ---------------- | ---------------------------------------------- |
+| `relay_id`       | CubeSat relay packet counter                   |
+| `unix_time`      | Raspberry Pi system timestamp                  |
+| `rescue_lat`     | Latitude received from the Rescue Tower        |
+| `rescue_lon`     | Longitude received from the Rescue Tower       |
+| `emergency_type` | RESCUE, MEDICAL or LOST                        |
+| `rescue_msg_id`  | Original Rescue Tower packet ID                |
+| `rescue_millis`  | Rescue Tower uptime                            |
+| `bmp_temp`       | BMP280 temperature                             |
+| `pressure`       | Atmospheric pressure                           |
+| `altitude`       | Pressure-derived atmospheric altitude estimate |
+| `dht_temp`       | DHT11 temperature                              |
+| `humidity`       | DHT11 relative humidity                        |
+| `pi_lat`         | GPS latitude                                   |
+| `pi_lon`         | GPS longitude                                  |
+| `accel_x/y/z`    | MPU6050 acceleration                           |
+| `gyro_x/y/z`     | MPU6050 angular velocity                       |
+| `crc16`          | CRC16 calculated over the preceding fields     |
 
-The DS3231 Real-Time Clock module is used to provide timekeeping information.
+The CRC16 calculation uses the Modbus-style polynomial implementation in the Python code.
 
-| DS3231 Pin | Raspberry Pi Zero W GPIO |
-|---|---|
-| SDA | GPIO 2 (I2C SDA) |
-| SCL | GPIO 3 (I2C SCL) |
-| VCC | 3.3V |
-| GND | GND |
-| I2C Address | 0x68 |
+## 💻 CubeSat Source Code
 
-## 5. NEO-6M GPS Module
+**Raspberry Pi Zero W relay program:**
 
-The NEO-6M GPS module communicates with the Raspberry Pi through the UART interface.
+[Open `test_all3.py`](code/cubesat_test/test_all3.py)
 
-| NEO-6M Pin | Raspberry Pi Zero W GPIO |
-|---|---|
-| TX | GPIO 15 (UART RX) |
-| RX | GPIO 14 (UART TX) |
-| VCC | 3.3V* |
-| GND | GND |
+The program performs the following tasks:
 
-*Check the voltage requirements of your specific GPS breakout board before connecting its supply.*
-
-## 6. DHT11 - Temperature and Humidity Sensor
-
-The DHT11 communicates with the Raspberry Pi through a digital GPIO interface.
-
-| DHT11 Pin | Raspberry Pi Zero W GPIO |
-|---|---|
-| DATA | GPIO 24 |
-| VCC | 3.3V |
-| GND | GND |
-
-## 7. MOSFET - Antenna Deployment
-
-The IRLZ44N MOSFET is used to switch the nichrome wire circuit.
-
-| MOSFET Signal | Raspberry Pi Zero W GPIO |
-|---|---|
-| GATE | GPIO 18 |
-
-The MOSFET gate should be driven through a suitable control circuit, with the nichrome current supplied by an appropriately rated power source.
-
-## 8. Status LEDs
-
-Three LEDs are used to indicate the operating status of the CubeSat.
-
-| LED | GPIO | Function |
-|---|---|---|
-| 🔴 Red | GPIO 23 | Power ON indicator (solid) |
-| 🟢 Green | GPIO 25 | Code running indicator (1 Hz blink) |
-| 🔵 Blue | GPIO 16 | Data transmission indicator (blinks during TX) |
-
-> **Note:** All status LEDs require a 330 Ω resistor connected in series.
+1. Configures the Raspberry Pi GPIO pins.
+2. Initializes the BMP280 and reads its calibration data.
+3. Initializes the MPU6050 and applies the configured sensor offsets.
+4. Reads temperature and humidity from the DHT11.
+5. Reads GPS coordinates from the serial interface.
+6. Initializes the RA-02 LoRa module using SPI bit-banging.
+7. Listens for incoming Rescue Tower packets.
+8. Collects the sensor readings.
+9. Builds a 21-field telemetry packet.
+10. Calculates CRC16 and transmits the packet to the Ground Station.
 
 ---
 
-# 📚 Component Datasheets and References
+# 🖥️ 3. Ground Station – Data Reception and Monitoring
 
-The following documentation can be used for understanding the components and their electrical specifications.
+The Ground Station is the final node of the communication network. It receives the telemetry packet transmitted by the CubeSat and forwards the information to a cloud-based dashboard.
 
-| Component | Datasheet / Documentation |
-|---|---|
-| Raspberry Pi Zero W | [Official Product Page](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) |
-| Raspberry Pi Zero W Documentation | [Official Documentation](https://www.raspberrypi.com/documentation/computers/zero.html) |
-| DHT11 | [DHT11 Datasheet](https://www.digikey.in/en/htmldatasheets/production/1801448/0/0/1/dht11.html) |
-| BMP280 | [Bosch Official Datasheet](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf) |
-| MPU6050 | [MPU6050 Datasheet](https://cdn.sparkfun.com/assets/a/4/6/8/e/MPU_6050.pdf) |
-| RA-02 / SX1278 | [Semtech SX1278 Documentation](https://www.semtech.com/products/wireless-rf/lora-connect/sx1278) |
+\<p align="center">
+&#x20; \<img src="[https://github.com/user-attachments/assets/1031372b-e7c2-4a83-b71b-8fddf23633d2](https://github.com/user-attachments/assets/1031372b-e7c2-4a83-b71b-8fddf23633d2)" alt="Rescue Management Dashboard" width="850"/>
+\</p>
+
+## ℹ️ Overview
+
+| Item                  | Details                          |
+| --------------------- | -------------------------------- |
+| Main controller       | ESP32                            |
+| Communication module  | RA-02 LoRa                       |
+| Wireless connectivity | Wi-Fi                            |
+| Cloud communication   | HTTPS                            |
+| Data format           | Text payload                     |
+| Dashboard             | Cloud-based monitoring dashboard |
+
+## ⚙️ Working Principle
+
+1. The ESP32 connects to the configured Wi-Fi network.
+2. The RA-02 LoRa module is initialized at 433 MHz.
+3. The ESP32 continuously checks for incoming LoRa packets.
+4. When a packet arrives, the ESP32 reads the complete message.
+5. The received message is combined with the device ID.
+6. The ESP32 sends the payload to the cloud ingestion endpoint using an HTTPS POST request.
+7. The cloud dashboard displays the received telemetry information.
+
+## 🔌 ESP32 LoRa Pin Configuration
+
+| RA-02 Pin | ESP32 GPIO |
+| --------- | ---------- |
+| NSS / CS  | GPIO18     |
+| RST       | GPIO14     |
+| DIO0      | GPIO26     |
+| SCK       | GPIO5      |
+| MISO      | GPIO19     |
+| MOSI      | GPIO27     |
+| VCC       | 3.3V       |
+| GND       | GND        |
+
+## 🌐 Cloud Communication
+
+The ESP32 uses the following libraries:
+
+- `SPI.h` – SPI communication
+- `LoRa.h` – LoRa communication
+- `WiFi.h` – Wi-Fi connectivity
+- `HTTPClient.h` – HTTP requests
+- `WiFiClientSecure.h` – Secure connection support
+
+The firmware sends the received packet to a cloud endpoint using an HTTPS POST request.
+
+The request includes:
+
+| Header / Field  | Purpose                              |
+| --------------- | ------------------------------------ |
+| `Content-Type`  | Identifies the payload as plain text |
+| `x-device-key`  | Authenticates the device             |
+| Device ID       | Identifies the ground station        |
+| Received packet | Contains the CubeSat telemetry       |
+
+## 💻 Ground Station Source Code
+
+**ESP32 firmware:**
+
+[Open `groundstation4.ino`](code/ground_station/groundstation4.ino)
+
+---
+
+# 🔄 Complete Data Flow
+
+\<p align="center">   \<img src="[https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc](https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc)" alt="Complete Communication Flow" width="850"/> \</p>
+
+| Stage | Device               | Operation                                 |
+| ----- | -------------------- | ----------------------------------------- |
+| 1     | Rescue Tower         | Selects emergency type                    |
+| 2     | Arduino Nano         | Creates the emergency packet              |
+| 3     | RA-02                | Transmits the packet at 433 MHz           |
+| 4     | CubeSat RA-02        | Receives the emergency packet             |
+| 5     | Raspberry Pi Zero W  | Processes the incoming data               |
+| 6     | Sensors              | Provide environmental and motion readings |
+| 7     | Raspberry Pi Zero W  | Creates the combined 21-field packet      |
+| 8     | CubeSat RA-02        | Transmits the telemetry packet            |
+| 9     | Ground Station RA-02 | Receives the packet                       |
+| 10    | ESP32                | Sends the data to the cloud               |
+| 11    | Dashboard            | Displays the received information         |
+
+---
+
+# 📁 Repository Structure
+
+The project files are organized into the following folders:
+
+```text
+Cubesat_Prototype/
+│
+├── code/
+│   │
+│   ├── rescue_tower/
+│   │   └── rescue_tower.ino
+│   │
+│   ├── cubesat_test/
+│   │   └── test_all3.py
+│   │
+│   └── ground_station/
+│       └── groundstation4.ino
+│
+├── LICENSE
+│
+└── README.md
+```
+
+---
+
+# 🧪 Testing and Validation
+
+The prototype can be tested subsystem by subsystem before running the complete network.
+
+| Subsystem       | Test                                                       |
+| --------------- | ---------------------------------------------------------- |
+| Rescue Tower    | Check button selection, OLED display and LoRa transmission |
+| CubeSat         | Check LoRa reception and sensor readings                   |
+| BMP280          | Verify temperature and pressure readings                   |
+| DHT11           | Verify temperature and humidity readings                   |
+| MPU6050         | Verify acceleration and gyroscope readings                 |
+| GPS             | Verify valid latitude and longitude                        |
+| Ground Station  | Verify LoRa packet reception                               |
+| Cloud Dashboard | Verify that the received data is displayed                 |
+
+### Suggested communication test record
+
+| Test   | Distance | Packets sent | Packets received | Packet loss |
+| ------ | -------: | -----------: | ---------------: | ----------: |
+| Test 1 |     TODO |         TODO |             TODO |        TODO |
+| Test 2 |     TODO |         TODO |             TODO |        TODO |
+| Test 3 |     TODO |         TODO |             TODO |        TODO |
+
+---
+
+# ⚠️ Important Implementation Notes
+
+- **LoRa configuration must match:** The Rescue Tower and CubeSat must use compatible frequency, spreading factor, bandwidth, coding rate and packet settings.
+- **CRC configuration needs attention:** The shown Rescue Tower firmware does not enable the LoRa hardware payload CRC, while the Raspberry Pi code enables receive-side CRC checking. These settings should be made consistent before testing reception.
+- **Rescue packet validation:** The current Raspberry Pi code checks that an incoming packet has six fields, but it does not verify the Rescue Tower's `msgID + millis` checksum.
+- **Fallback data:** When no valid rescue packet is received in a loop, the current Pi code creates a fallback packet with zero-valued rescue fields and still transmits sensor data.
+- **Altitude:** The BMP280 altitude is a pressure-based atmospheric estimate. It is not the orbital altitude of a satellite.
+- **Electrical safety:** The RA-02 uses 3.3V logic. Check voltage compatibility and use appropriate level shifting wherever required.
+- **Public repository security:** Do not commit Wi-Fi passwords or device API keys. Keep them in a separate private configuration file or use placeholders in public examples. If real credentials have already been published, rotate them.
 
 ---
 
 # 🔭 Future Improvements
 
-The following improvements can be considered for future development:
-
-- Implementation of a complete magnetorquer-based attitude-control system.
-- Development of an improved ground-station monitoring dashboard.
-- Optimization of onboard power consumption.
-- Improvement of antenna deployment reliability.
-- RF link-budget analysis and antenna characterization.
-- Development of a complete telemetry and command system.
-- Integration of solar power generation, if required.
-- Environmental testing and space-qualification studies.
-- GPS integration for actual rescue tower location.
-- Improved packet validation and error detection.
-- Improved communication reliability and packet-loss monitoring.
+- Add GPS to the Rescue Tower for actual emergency location information.
+- Improve packet validation and error handling.
+- Use acknowledgements to confirm emergency packet reception.
+- Improve antenna deployment reliability.
+- Perform antenna tuning and communication range testing.
+- Add solar charging and improved power management.
+- Add a more detailed ground station dashboard.
+- Improve the satellite's attitude monitoring and control system.
+- Conduct outdoor communication and packet-loss tests.
+- Design a more compact and mechanically robust CubeSat structure.
 
 ---
 
-# ⚠️ Project Disclaimer
+# ⚠️ Disclaimer
 
-This repository documents the design and development of an educational CubeSat and rescue communication network prototype.
+This project is an educational and experimental prototype developed to demonstrate LoRa-based emergency communication, sensor integration and satellite-relay concepts.
 
-The system demonstrates satellite communication concepts using prototype hardware. The use of these components does not imply that the CubeSat is space-qualified or ready for orbital deployment.
-
-An actual space mission would require additional engineering, RF link validation, environmental testing, radiation assessment, power-system validation, regulatory approval and launch-provider requirements.
-
-The Rescue Tower is also an educational prototype and is not certified for real emergency use. It must not be relied upon as a safety or emergency-response device.
+It is not a space-qualified CubeSat and is not certified for real emergency response. It must not be relied upon as a safety or rescue communication system.
 
 ---
 
-**Developed as a CubeSat and Rescue Communication Network Prototype at Silicon University.**
+# 👨‍💻 Project Repository
 
-**GitHub Repository:** [SI-2024-CubeSat-SU](https://github.com/DonaldB2003/SI-2024-CubeSat-SU)
+\<p align="center">   \<a href="[https://github.com/DonaldB2003/Cubesat_Prototype](https://github.com/DonaldB2003/Cubesat_Prototype)">     \<img src="[https://img.shields.io/badge/GitHub-View%20Project-black?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-View%20Project-black?style=for-the-badge\&logo=github)"/>   \</a> \</p>
+
+**Repository:** [https://github.com/DonaldB2003/Cubesat_Prototype](https://github.com/DonaldB2003/Cubesat_Prototype)
+
