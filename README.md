@@ -255,10 +255,6 @@ The Raspberry Pi communicates with the module through SPI. In the current Python
 
 ### 🧭 Antenna System
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/6fafc4e4-1374-4dd9-bae1-6034a87575e3" alt="CubeSat Measuring Tape Antenna" width="450"/>
-</p>
-
 A flexible metallic measuring tape is used to construct the antenna elements.
 
 Each element is approximately 17.3 cm long. This is close to a quarter wavelength at 433 MHz.
@@ -282,7 +278,12 @@ The basic operating principle is:
 
 The current Python script declares the deployment MOSFET GPIO, but the deployment sequence is not implemented in the shown code. The mechanism therefore requires separate control logic and hardware validation.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6fafc4e4-1374-4dd9-bae1-6034a87575e3" alt="CubeSat Measuring Tape Antenna" width="450"/>
+</p>
+
 The nichrome circuit should use a suitable power source, current limiting/design calculations and safe switching arrangements. The MOSFET gate drive and thermal limits must also be checked.
+
 
 
 > The antenna dimensions are initial design estimates. Actual antenna performance depends on the antenna geometry, feed arrangement, ground structure and surrounding materials. RF testing and tuning are required before claiming proper impedance matching or transmission efficiency.
