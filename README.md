@@ -42,10 +42,6 @@ The prototype combines wireless communication, embedded systems, sensor integrat
 </p>
 
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc" alt="Communication System Block Diagram" width="850"/>
-</p>
-
 ## How the system works
 
 1. A person selects an emergency category using the Rescue Tower.
@@ -66,9 +62,7 @@ The prototype combines wireless communication, embedded systems, sensor integrat
 
 The Rescue Tower is the first node in the communication network. It allows a user to select an emergency category and repeatedly transmit a short distress packet over LoRa at 433 MHz.
 
-<p align="center">
-  <img src="code/rescue_tower/images/rescue_tower_photo.jpg" alt="Rescue Tower Prototype" width="320"/>
-</p>
+<img width="223" height="297" alt="image" src="https://github.com/user-attachments/assets/4da7e787-45e0-435b-a44c-273c895c3a12" />
 
 ## ℹ️ Overview
 
@@ -196,6 +190,10 @@ Libraries used:
 The CubeSat Relay acts as an intermediate communication node between the Rescue Tower and the Ground Station.
 
 It receives the emergency packet through the RA-02 LoRa module. The Raspberry Pi Zero W processes the received information, collects sensor readings and prepares a combined telemetry packet for transmission to the Ground Station.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc" alt="Communication System Block Diagram" width="850"/>
+</p>
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/c1b229c7-d5f7-4fd8-88fa-bec8c888d0fe" alt="CubeSat Structure" width="550"/>
