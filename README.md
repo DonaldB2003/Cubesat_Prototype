@@ -1,7 +1,8 @@
 # 🛰️ CubeSat Prototype – Rescue Communication Network
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c40eb6d1-0254-4549-b1b1-67029c11f4e4" alt="CubeSat Rescue Communication Network Architecture" width="850"/>
+  <img width="506" height="392" alt="image" src="https://github.com/user-attachments/assets/90442c9b-b719-4258-9e63-601b68db3f3a" />
+ 
 </p>
 
 <p align="center">
@@ -46,7 +47,6 @@ The prototype combines wireless communication, embedded systems, sensor integrat
 9. The ESP32 Ground Station receives the telemetry packet.
 10. The ESP32 forwards the received data to a cloud ingestion endpoint.
 11. The dashboard displays the received information.
-
 ---
 
 # 🗼 1. Rescue Tower – Emergency Signal Transmitter
@@ -184,10 +184,6 @@ It receives the emergency packet through the RA-02 LoRa module. The Raspberry Pi
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc" alt="Communication System Block Diagram" width="850"/>
-</p>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/c1b229c7-d5f7-4fd8-88fa-bec8c888d0fe" alt="CubeSat Structure" width="550"/>
 </p>
 
 ## ℹ️ Overview
@@ -513,7 +509,8 @@ The program performs the following tasks:
 The Ground Station is the final node of the communication network. It receives the telemetry packet transmitted by the CubeSat Relay and forwards the received information to a cloud-based dashboard.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/1031372b-e7c2-4a83-b71b-8fddf23633d2" alt="Rescue Management Dashboard" width="850"/>
+  <img width="960" height="515" alt="image" src="https://github.com/user-attachments/assets/b4221dde-bc2c-4624-a72b-7c0baf8991ca" />
+
 </p>
 
 ## ℹ️ Overview
@@ -588,30 +585,6 @@ The current development code uses `client.setInsecure()`, which disables TLS cer
 **ESP32 firmware:**
 
 [Open `groundstation4.ino`](code/ground_station/groundstation4.ino)
-
----
-
-# 🔄 Complete Data Flow
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc" alt="Complete Communication Flow" width="850"/>
-</p>
-
-| Stage | Device | Operation |
-|---|---|---|
-| 1 | Rescue Tower | Selects emergency category |
-| 2 | Arduino Nano | Generates the emergency packet |
-| 3 | RA-02 | Transmits the packet at 433 MHz |
-| 4 | CubeSat RA-02 | Receives the emergency packet |
-| 5 | Raspberry Pi Zero W | Processes the incoming information |
-| 6 | Sensors | Provide environmental and motion readings |
-| 7 | Raspberry Pi Zero W | Creates the combined 21-field packet |
-| 8 | CubeSat RA-02 | Transmits the telemetry packet |
-| 9 | Ground Station RA-02 | Receives the telemetry packet |
-| 10 | ESP32 | Forwards the raw packet to the cloud |
-| 11 | Cloud Dashboard | Displays the received information |
-
----
 
 # 📁 Repository Structure
 
