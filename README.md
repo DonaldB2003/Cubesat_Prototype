@@ -35,7 +35,12 @@ The prototype combines wireless communication, embedded systems, sensor integrat
 
 ---
 
-# 🧩 System Architecture
+# 🧩 System Flow
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1031372b-e7c2-4a83-b71b-8fddf23633d2" alt="Rescue Management Dashboard" width="850"/>
+</p>
+
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/f1cdeadf-aaf6-464f-b8ff-36e7969fd3dc" alt="Communication System Block Diagram" width="850"/>
