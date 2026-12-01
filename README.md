@@ -204,7 +204,12 @@ It receives the emergency packet through the RA-02 LoRa module. The Raspberry Pi
 | Power source | 2 × 3.7V, 2600mAh Li-ion cells in parallel |
 | Antenna | Deployable measuring-tape antenna |
 
-## 🧠 On-board Computer – Raspberry Pi Zero W
+## Minimal payload 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c40eb6d1-0254-4549-b1b1-67029c11f4e4" alt="CubeSat Rescue Communication Network Architecture" width="850"/>
+</p>
+
+### 🧠 On-board Computer – Raspberry Pi Zero W
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/884597f9-a8e2-4e25-a914-c30b1ea9f25b" alt="Raspberry Pi Zero W" width="420"/>
@@ -233,7 +238,7 @@ It is responsible for:
 
 Official product page: [Raspberry Pi Zero W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
 
-## 📡 LoRa Communication Module – RA-02
+### 📡 LoRa Communication Module – RA-02
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2445d713-458b-430c-b34e-dcdbed2b15d3" alt="RA-02 LoRa Module" width="350"/>
@@ -252,7 +257,7 @@ The Raspberry Pi communicates with the module through SPI. In the current Python
 | Interface | SPI |
 | Supply voltage | 3.3V |
 
-## 🧭 Antenna System
+### 🧭 Antenna System
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/6fafc4e4-1374-4dd9-bae1-6034a87575e3" alt="CubeSat Measuring Tape Antenna" width="450"/>
@@ -265,10 +270,28 @@ Each element is approximately 17.3 cm long. This is close to a quarter wavelengt
 The antenna is wrapped around the CubeSat structure to keep the prototype compact during storage.
 
 A nichrome-wire deployment mechanism is used to release the antenna. When activated, the nichrome wire heats the securing thread, allowing the antenna elements to unfold.
+<img width="1428" height="304" alt="image" src="https://github.com/user-attachments/assets/f3bc772c-dcfa-441b-bf1b-fa9adc35f338" />
+
+#### ⚙️ Antenna Deployment Mechanism
+
+The antenna deployment mechanism uses a nichrome wire and an IRLZ44N N-channel MOSFET.
+
+The basic operating principle is:
+
+1. The Raspberry Pi provides a deployment control signal.
+2. The MOSFET acts as an electronic switch.
+3. Current flows through the nichrome wire.
+4. The wire heats up and breaks the securing thread.
+5. The antenna is released and unfolds.
+
+The current Python script declares the deployment MOSFET GPIO, but the deployment sequence is not implemented in the shown code. The mechanism therefore requires separate control logic and hardware validation.
+
+The nichrome circuit should use a suitable power source, current limiting/design calculations and safe switching arrangements. The MOSFET gate drive and thermal limits must also be checked.
+
 
 > The antenna dimensions are initial design estimates. Actual antenna performance depends on the antenna geometry, feed arrangement, ground structure and surrounding materials. RF testing and tuning are required before claiming proper impedance matching or transmission efficiency.
 
-## 🌡️ Sensors and Attitude Monitoring
+### 🌡️ Sensors and Attitude Monitoring
 
 The CubeSat uses multiple sensors to collect environmental, positional and motion-related information.
 
@@ -276,7 +299,7 @@ The CubeSat uses multiple sensors to collect environmental, positional and motio
   <img src="https://github.com/user-attachments/assets/18ae4a67-b1fd-4ca9-b252-206e4094bce7" alt="CubeSat Sensor Modules" width="650"/>
 </p>
 
-### 1. BMP280 – Pressure and Temperature Sensor
+#### 1. BMP280 – Pressure and Temperature Sensor
 
 The BMP280 measures atmospheric pressure and temperature.
 
@@ -291,7 +314,7 @@ The Raspberry Pi uses the pressure measurement to calculate an approximate atmos
 
 This altitude is a pressure-derived estimate and is not the orbital altitude of a satellite.
 
-### 2. DHT11 – Temperature and Humidity Sensor
+#### 2. DHT11 – Temperature and Humidity Sensor
 
 The DHT11 measures the surrounding temperature and relative humidity.
 
@@ -303,7 +326,7 @@ The DHT11 measures the surrounding temperature and relative humidity.
 
 The sensor readings are included in the outgoing telemetry packet.
 
-### 3. MPU6050 – Accelerometer and Gyroscope
+#### 3. MPU6050 – Accelerometer and Gyroscope
 
 The MPU6050 is used to monitor the movement and angular motion of the CubeSat prototype.
 
@@ -323,7 +346,7 @@ The accelerometer readings are expressed in `g`, while the gyroscope readings ar
 
 The current Python code applies configured calibration offsets to the sensor readings.
 
-### 4. NEO-6M GPS Module
+#### 4. NEO-6M GPS Module
 
 The GPS module provides geographical position coordinates.
 
@@ -339,7 +362,7 @@ The current Raspberry Pi code reads NMEA GPS sentences and extracts coordinates 
 
 If a valid GPS position is unavailable, the script uses `0,0` as the fallback coordinates.
 
-### 5. DS3231 – Real-Time Clock
+#### 5. DS3231 – Real-Time Clock
 
 The DS3231 is included in the hardware design as a real-time clock module.
 
@@ -379,27 +402,11 @@ The battery system requires:
 
 > Never connect unprotected Li-ion cells directly to the electronics without suitable battery protection and power regulation.
 
-## ⚙️ Antenna Deployment Mechanism
-
-The antenna deployment mechanism uses a nichrome wire and an IRLZ44N N-channel MOSFET.
-
-The basic operating principle is:
-
-1. The Raspberry Pi provides a deployment control signal.
-2. The MOSFET acts as an electronic switch.
-3. Current flows through the nichrome wire.
-4. The wire heats up and breaks the securing thread.
-5. The antenna is released and unfolds.
-
-The current Python script declares the deployment MOSFET GPIO, but the deployment sequence is not implemented in the shown code. The mechanism therefore requires separate control logic and hardware validation.
-
-The nichrome circuit should use a suitable power source, current limiting/design calculations and safe switching arrangements. The MOSFET gate drive and thermal limits must also be checked.
-
 ## 🔌 CubeSat GPIO and Module Connections
 
 The following connections are based on the current Raspberry Pi relay code and the hardware configuration.
 
-### RA-02 LoRa – SPI Bit-Bang
+#### RA-02 LoRa – SPI Bit-Bang
 
 | RA-02 Pin | Raspberry Pi BCM GPIO |
 |---|---|
@@ -410,7 +417,7 @@ The following connections are based on the current Raspberry Pi relay code and t
 | MISO | GPIO19 |
 | MOSI | GPIO23 |
 
-### Sensors and Other Modules
+#### Sensors and Other Modules
 
 | Module | Raspberry Pi Connection |
 |---|---|
@@ -426,7 +433,7 @@ The BMP280 and MPU6050 share the I2C bus. Their addresses in the current configu
 
 The DS3231 uses address `0x68`.
 
-### LEDs and Deployment Control
+#### LEDs and Deployment Control
 
 | Component | GPIO |
 |---|---|
