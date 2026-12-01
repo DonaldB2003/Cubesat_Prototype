@@ -8,15 +8,6 @@
   <b>A low-cost emergency communication network using LoRa, Raspberry Pi, ESP32 and Arduino.</b>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Project-CubeSat-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Communication-LoRa-orange?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Controller-Raspberry%20Pi-red?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge"/>
-</p>
-
----
-
 # 📖 About the Project
 
 The **CubeSat Rescue Communication Network** is an experimental, low-cost communication prototype designed to demonstrate how emergency messages can be transmitted from an affected area to a remote monitoring station using LoRa technology.
@@ -723,11 +714,7 @@ It is not a space-qualified CubeSat and is not certified for real emergency resp
 
 # 👨‍💻 Project Repository
 
-<p align="center">
-  <a href="https://github.com/DonaldB2003/Cubesat_Prototype">
-    <img src="https://img.shields.io/badge/GitHub-View%20Project-black?style=for-the-badge&logo=github"/>
-  </a>
-</p>
+
 
 **Repository:** [DonaldB2003/Cubesat_Prototype](https://github.com/DonaldB2003/Cubesat_Prototype)
 
